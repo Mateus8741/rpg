@@ -32,6 +32,13 @@ export interface Habilidade {
   custoMP: number
 }
 
+// Interface para os talentos do personagem
+export interface Talento {
+  nome: string
+  descricao: string
+  nivel: number
+}
+
 // Interface para o inventário do personagem
 export interface Inventario {
   nome: string
@@ -74,4 +81,5 @@ export interface Personagem {
 
   habilidade: Habilidade[]
   inventario: Inventario[]
+  talentos?: Talento[]
 }

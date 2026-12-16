@@ -41,6 +41,7 @@ model Hero {
   habilidade Habilidade[]
   inventario Inventario[]
   fobias     Fobia[]
+  talentos   Talento[]
 }
 
 // model Atributos {
@@ -85,4 +86,13 @@ model Fobia {
   quantidade Int
   hero       Hero   @relation(fields: [heroId], references: [id])
   heroId     String
+}
+
+model Talento {
+  id        Int    @id @default(autoincrement())
+  nome      String
+  descricao String
+  nivel     Int
+  hero      Hero   @relation(fields: [heroId], references: [id])
+  heroId    String
 }
