@@ -3,6 +3,7 @@ import { Atributes } from './Atributes'
 import { Hability } from './Hability'
 import { Header } from './Header'
 import { Inventory } from './Inventory'
+import { Talents } from './Talents'
 
 interface Persona {
   persona: Personagem
@@ -20,6 +21,8 @@ export function Form({ persona }: Persona) {
         <Atributes persona={persona} />
 
         <Hability persona={persona} />
+
+        <Talents persona={persona} />
 
         <Inventory persona={persona} />
       </div>
