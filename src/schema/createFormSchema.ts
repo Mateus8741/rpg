@@ -46,6 +46,16 @@ export const createFormSchema = z.object({
       quantidade: z.string().min(0).max(1000000),
     }),
   ),
+
+  talentos: z
+    .array(
+      z.object({
+        nome: z.string(),
+        descricao: z.string(),
+        nivel: z.string().min(0).max(1000000),
+      }),
+    )
+    .optional(),
 })
 
 export type CreateFormSchema = z.infer<typeof createFormSchema>

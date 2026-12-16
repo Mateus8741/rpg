@@ -94,6 +94,12 @@ export default function EditForm({ params: { name } }: EditFormProps) {
           quantidade: '',
         },
       ],
+      talentos:
+        persona?.talentos?.map((talent) => ({
+          nome: talent.nome,
+          descricao: talent.descricao,
+          nivel: talent.nivel?.toString() ?? '',
+        })) ?? [],
 
       cabeca: persona?.cabeca || '',
       peito: persona?.peito || '',
@@ -133,6 +139,15 @@ export default function EditForm({ params: { name } }: EditFormProps) {
     name: 'fobias',
   })
 
+  const {
+    fields: fields4,
+    append: append4,
+    remove: remove4,
+  } = useFieldArray({
+    control,
+    name: 'talentos',
+  })
+
   function handleSubmitForm(data: CreateFormSchema) {
     api.put(`/${persona?.id}`, {
       nome: data.nome,
@@ -166,6 +181,11 @@ export default function EditForm({ params: { name } }: EditFormProps) {
       inventario: data.inventario.map((item) => ({
         ...item,
         quantidade: Number(item.quantidade),
+      })),
+
+      talentos: (data.talentos ?? []).map((talent) => ({
+        ...talent,
+        nivel: Number(talent.nivel),
       })),
 
       cabeca: data.cabeca,
@@ -446,6 +466,44 @@ export default function EditForm({ params: { name } }: EditFormProps) {
                 <FaCircleXmark
                   className="text-4xl cursor-pointer"
                   onClick={() => remove2(index)}
+                />
+              </div>
+            ))}
+          </div>
+          <div className="flex flex-col px-8 items-center justify-center">
+            <div className="flex flex-row gap-3">
+              <h1 className="text-3xl font-bold mb-5">Talentos</h1>
+
+              <FaCirclePlus
+                className="text-4xl cursor-pointer"
+                onClick={() => append4({ nome: '', descricao: '', nivel: '' })}
+              />
+            </div>
+
+            {fields4.map((field, index) => (
+              <div key={field.id} className="flex flex-row gap-2 items-center">
+                <FormTextInput
+                  control={control}
+                  name={`talentos.${index}.nome`}
+                  label="Talento"
+                />
+
+                <FormTextInput
+                  control={control}
+                  name={`talentos.${index}.descricao`}
+                  label="Descrição"
+                />
+
+                <FormTextInput
+                  control={control}
+                  name={`talentos.${index}.nivel`}
+                  label="Nível"
+                  type="number"
+                />
+
+                <FaCircleXmark
+                  className="text-4xl cursor-pointer"
+                  onClick={() => remove4(index)}
                 />
               </div>
             ))}
